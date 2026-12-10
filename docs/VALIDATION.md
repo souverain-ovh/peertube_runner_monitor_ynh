@@ -343,6 +343,50 @@ Les surcharges systemd propres aux conteneurs LXC neutralisent
 certaines protections préexistantes, notamment NoNewPrivileges.
 La validation complète hors conteneur reste nécessaire.
 
-- Woodpecker CI du candidat : à valider.
-- Mise à jour et validation en production : à effectuer.
+- Woodpecker CI : validée.
+- Mise à jour et validation en production : réussies.
 - Intégration au catalogue officiel : à soumettre.
+
+### Validation Woodpecker CI
+
+Commit : `fc0a5f696184003850ff255a70b2c95fa335a77c`.
+
+| Pipeline | Branche | Résultat | Durée |
+|---|---|---|---|
+| 7 | ynh8-development | OK | 10 s |
+| 8 | main | OK | 15 s |
+| 9 | testing | OK | 29 s |
+
+https://ci.codeberg.org/repos/18551
+
+Branches main et testing synchronisées sur Codeberg et GitHub.
+
+### Validation en production — 11 décembre 2026
+
+Environnement : Debian 12 AMD64, YunoHost 12.1.43 stable,
+avec un PeerTube Remote Runner réel et actif.
+
+- Sauvegarde complète préalable : OK.
+- Migration de ynh7 vers ynh8 sans mise à jour forcée : OK.
+- Collecteur systemd durci hors conteneur : OK.
+- NoNewPrivileges, SystemCallFilter, SystemCallArchitectures,
+  SystemCallErrorNumber et MemoryDenyWriteExecute configurés : OK.
+- Absence de surcharge systemd : OK.
+- Conservation intégrale des événements historiques : OK.
+- Conservation des identifiants et durées des tâches : OK.
+- Absence de doublons : OK.
+- Publication des données JSON : OK.
+- Conservation du PID et de l'identifiant d'exécution du runner : OK.
+- Configuration Nginx : OK.
+- Timer horaire actif et activé au démarrage : OK.
+- Affichage du tableau de bord confirmé dans le navigateur : OK.
+
+Historique réel conservé :
+
+- 6 tâches terminées.
+- 4 tâches HLS et 2 tâches Web.
+- 1 vidéo distincte.
+- 646,394 secondes de transcodage.
+
+La validation du collecteur hors conteneur est réussie.
+Le paquet n'a pas encore été accepté dans le catalogue officiel.
