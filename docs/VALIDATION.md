@@ -1,4 +1,4 @@
-# Validation de la version 2.0.0 / paquet 2.0.0~ynh5
+# Historique des validations du paquet YunoHost
 
 État au 8 décembre 2026. Ce bilan distingue les essais effectués et les limites
 restantes ; il ne constitue ni une certification ni une acceptation au catalogue.
@@ -124,3 +124,38 @@ inchangés.
 Chromium, dernier contrôle macOS du commit `6095b8a` : cinq langues, liens,
 états normal/inactif/absent/incident/obsolescence, sélection et isolation des
 runners, reflow 320 px, graphique et clavier : OK.
+
+## Validation du paquet 2.0.0~ynh6 — 10 décembre 2026
+
+Le code applicatif est distribué séparément, avec vérification SHA256
+et installation par `ynh_setup_source`.
+
+| Environnement AMD64 | Package Checker | Durée |
+|---|---|---|
+| YunoHost 12.1.41.2 stable | 5/5 | 25 min 47 s |
+| YunoHost 13.0.10 testing | 5/5 | 22 min 08 s |
+
+Scénarios validés :
+
+- Package linter.
+- Installation et réinstallation sous-chemin.
+- Sauvegarde et restauration.
+- Mise à jour vers la même version.
+- Migration depuis 2.0.0~ynh5 (commit 6647309).
+
+Tests Python du paquet : 18/18 réussis.
+Ruff et formatage conformes.
+README généré avec le générateur officiel YunoHost.
+
+Les tests Package Checker ont été réalisés sans runner actif.
+Le checker local utilise des commandes Incus non interactives
+pour éviter les interruptions liées aux WebSockets.
+Les critères de validation restent inchangés.
+
+Le linter conserve un avertissement et trois améliorations possibles.
+Le niveau global reste à 0 en raison des signalements du catalogue.
+Aucune certification officielle ne peut être revendiquée.
+
+Distribution HTTPS validée sur Codeberg et GitHub : archives et fichiers SHA256 strictement identiques aux originaux.
+CI locale avec téléchargement HTTPS : 18/18 tests réussis, Ruff et formatage conformes.
+La CI distante reste à valider.

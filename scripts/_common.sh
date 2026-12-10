@@ -22,16 +22,20 @@ prm_stop_timers() {
     done
 }
 
-prm_copy_sources() {
-    # Sources are shipped with the package, not downloaded at install time.
-    local source_dir
-    source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-    python3 "$source_dir/scripts/prepare_assets.py" --check
+prm_copy_sources() (
+    local stage source_dir package_dir
+    package_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+    stage="$(mktemp -d)" || return 1
+    trap "rm -rf -- \"$stage\"" EXIT
+    source_dir="$stage/source"
+    mkdir -p "$source_dir"
+    ynh_setup_source --dest_dir="$source_dir" || return 1
+    python3 "$source_dir/scripts/prepare_assets.py" --check || return 1
     install -d -o root -g "$app" -m 0750 "$install_dir"
     install -d -o root -g root -m 0755 "$install_dir/web" "$install_dir/web/fonts" "$install_dir/web/runners"
     install -d -o root -g "$app" -m 0750 "$install_dir/config" "$data_dir"
     install -o root -g "$app" -m 0640 "$source_dir/collector.py" "$source_dir/discover.py" "$install_dir/"
-    install -o root -g "$app" -m 0640 "$source_dir/scripts/provision_runners.py" "$install_dir/"
+    install -o root -g "$app" -m 0640 "$package_dir/provision_runners.py" "$install_dir/"
     local f
     for f in index.html runner.js i18n.js runner.css theme-fonts.css favicon.png peertube-logo.svg; do
         install -o root -g root -m 0644 "$source_dir/web/$f" "$install_dir/web/$f"
@@ -40,7 +44,7 @@ prm_copy_sources() {
         install -o root -g root -m 0644 "$source_dir/web/fonts/$f.ttf" "$source_dir/web/fonts/$f-OFL.txt" "$install_dir/web/fonts/"
     done
     install -o root -g root -m 0644 "$source_dir/LICENSE" "$source_dir/LICENSE-ALF.md" "$source_dir/NOTICE.md" "$install_dir/"
-}
+)
 
 prm_restrict_install_dir() {
     # The collector traverses the root via its own group. Nginx needs only

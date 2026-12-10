@@ -3,7 +3,7 @@ id = "peertube_runner_monitor"
 name = "PeerTube Monitor"
 description.en = "Monitor local PeerTube remote runners"
 description.fr = "Superviser les runners distants PeerTube locaux"
-version = "2.0.0~ynh5"
+version = "2.0.0~ynh6"
 maintainers = ["souverain"]
 
 [upstream]
@@ -27,6 +27,12 @@ type = "domain"
 [install.path]
 type = "path"
 default = "/runner-monitor"
+
+[resources.sources.main]
+url = "https://codeberg.org/souverain/peertube-runner-monitor/releases/download/source-2.0.0/peertube-runner-monitor-2.0.0.tar.gz"
+sha256 = "9fd636a5c0e3367c03dd2b53e1d503245b2e6bb3b83816f10275b3621a441dd0"
+format = "tar.gz"
+in_subdir = true
 
 [resources.system_user]
 

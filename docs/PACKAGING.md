@@ -1,8 +1,8 @@
-# Paquet YunoHost — 2.0.0~ynh5
+# Paquet YunoHost — 2.0.0~ynh6
 
 Cible initiale : YunoHost 12.1.38 ou ultérieur sur Debian 12, helpers 2.1.
-Le paquet n’est pas référencé dans le catalogue officiel. Le dépôt contient
-à la fois le code autonome et le paquet (manifest.toml, conf/, scripts/).
+Le paquet n’est pas référencé dans le catalogue officiel. Le dépôt contient uniquement le paquet YunoHost (manifest.toml, conf/, scripts/).
+Le code applicatif est distribué séparément et récupéré par ynh_setup_source.
 Valider d’abord sur un environnement de test isolé et sauvegarder avant une migration.
 Voir [VALIDATION.md](VALIDATION.md) pour les résultats observés et les limites restantes.
 
@@ -26,8 +26,8 @@ Voir [VALIDATION.md](VALIDATION.md) pour les résultats observés et les limites
 - Nginx : liste blanche de chemins, pas de suivi des liens symboliques,
   pas de listing, cache interdit, CSP restrictive. URL sous un chemin non racine
   composé de lettres, chiffres, tirets, underscores (ex. /runner-monitor).
-- Aucune police ni image téléchargée lors de l'installation. Le dépôt local
-  doit contenir les assets et les deux licences ; contrôle SHA-256 avant copie.
+- Aucune police ni image téléchargée séparément lors de l'installation.
+  Les ressources et licences sont incluses dans l'archive applicative vérifiée par SHA-256.
 - Le groupe supplémentaire systemd-journal est accordé seulement au service.
   Il donne accès au journal système entier : limite résiduelle documentée.
 
