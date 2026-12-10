@@ -3,7 +3,11 @@ id = "peertube_runner_monitor"
 name = "PeerTube Monitor"
 description.en = "Monitor local PeerTube remote runners"
 description.fr = "Superviser les runners distants PeerTube locaux"
-version = "2.0.0~ynh6"
+description.es = "Supervisar los runners remotos locales de PeerTube"
+description.it = "Monitorare i runner remoti locali di PeerTube"
+description.de = "Lokale Remote Runner von PeerTube überwachen"
+
+version = "2.0.0~ynh7"
 maintainers = ["souverain"]
 
 [upstream]

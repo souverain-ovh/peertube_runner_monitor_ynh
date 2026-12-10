@@ -1,8 +1,10 @@
 # PeerTube Monitor, packaged for YunoHost
 
+[![Woodpecker CI](https://ci.codeberg.org/api/badges/18551/status.svg?branch=main)](https://ci.codeberg.org/repos/18551)
+
 Monitor local PeerTube remote runners.
 
-**Package version:** 2.0.0~ynh6
+**Package version:** 2.0.0~ynh7
 
 This package is not yet listed in the official YunoHost application catalog.
 This temporary README will be regenerated using the official YunoHost generator upon catalog integration.

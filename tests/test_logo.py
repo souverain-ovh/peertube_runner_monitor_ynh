@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from scripts.register_logo import PERMISSION, register_default_logo
+from scripts.register_logo import PERMISSION, register_default_logo, register_portal_logo
 
 ROOT = Path(__file__).resolve().parents[1]
 PNG = b'\x89PNG\r\n\x1a\nfixture'
@@ -36,6 +36,26 @@ class LogoTests(unittest.TestCase):
                 register_default_logo(path, Mock(return_value={'logo_hash': 'a' * 64}), update)
             )
             update.assert_not_called()
+
+    def test_portal_refreshed_after_logo_registration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'logo.png'
+            path.write_bytes(PNG)
+            update = Mock()
+            refresh = Mock(side_effect=lambda: update.assert_called_once())
+            self.assertTrue(register_portal_logo(path, Mock(return_value={}), update, refresh))
+            refresh.assert_called_once_with()
+
+    def test_portal_refreshed_without_replacing_custom_logo(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'logo.png'
+            path.write_bytes(PNG)
+            info = Mock(return_value={'logo_hash': 'a' * 64})
+            update = Mock()
+            refresh = Mock()
+            self.assertFalse(register_portal_logo(path, info, update, refresh))
+            update.assert_not_called()
+            refresh.assert_called_once_with()
 
     def test_invalid_png_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -178,3 +178,75 @@ Ces scénarios ne comportaient aucun runner actif.
 Aucun serveur de production modifié.
 
 La CI distante reste à valider.
+
+
+## Validation du paquet 2.0.0~ynh7 — 10 décembre 2026
+
+### Corrections et améliorations
+
+- Régénération automatique du portail SSO après enregistrement du logo.
+- Conservation du logo personnalisé par un administrateur.
+- Descriptions courtes et longues en français, anglais, espagnol,
+  italien et allemand.
+- Documentation du prérequis PeerTube Remote Runner.
+- Archive applicative 2.0.0 inchangée.
+
+### Tests réalisés
+
+| Contrôle | YunoHost 12.1.41.2 | YunoHost 13.0.10 testing |
+|---|---|---|
+| Installation neuve | OK | OK |
+| Enregistrement automatique du logo SSO | OK | OK |
+| Mise à jour ynh6 vers ynh7 | OK | OK, limitation SSO ci-dessous |
+| Sauvegarde et restauration | OK | OK |
+| Recréation du logo après suppression du cache | OK | OK |
+| Conservation du logo personnalisé en mise à jour | OK | OK |
+| Lecture native des cinq langues | OK | OK |
+| Validation Nginx | OK | OK |
+
+Les scripts testés sur YunoHost 12 sont identiques à ceux du
+candidat final. Les traductions ajoutées ensuite ont été contrôlées
+avec le lecteur natif de manifestes de YunoHost 12.
+
+Tests unitaires : 20/20 sur macOS et Debian.
+Ruff, formatage et intégrité SHA256 : conformes.
+
+### Limitation observée sur YunoHost 13
+
+Après une mise à jour depuis ynh6, le portail peut conserver les
+anciennes descriptions courtes alors que les cinq langues sont
+correctement présentes dans le manifeste installé.
+
+Le remplacement du manifeste intervient après le script de mise
+à jour du paquet. Une régénération manuelle du SSO résout le problème :
+
+    sudo yunohost app ssowatconf
+
+Aucun contournement spécifique ajouté au paquet.
+Signalement au projet YunoHost à préparer.
+
+### Validation en conditions réelles
+
+Le paquet ynh6 a été installé sur un serveur YunoHost disposant
+d'un PeerTube Remote Runner actif.
+
+La découverte automatique, la collecte horaire et la récupération
+des six tâches historiques ont été vérifiées.
+Le défaut initial du logo SSO a été reproduit puis corrigé manuellement.
+
+La mise à jour du serveur de production vers ynh7 reste à effectuer.
+
+### Intégration continue Woodpecker
+
+Accès Codeberg CI obtenu le 10 décembre 2026.
+
+Premiers pipelines réussis sur les branches ci-validation :
+
+- Code source applicatif 2.0.0.
+- Paquet YunoHost 2.0.0~ynh6.
+
+Les statuts des deux pipelines sont confirmés.
+Le candidat ynh7 reste à valider par la CI distante.
+
+Ces validations ne constituent pas une certification officielle
+ni une acceptation au catalogue YunoHost.

@@ -24,9 +24,17 @@ def register_default_logo(path, permission_info, update):
         return True
 
 
+def register_portal_logo(path, permission_info, update, refresh):
+    registered = register_default_logo(path, permission_info, update)
+    # Updating permission settings alone does not refresh the portal.
+    refresh()
+    return registered
+
+
 if __name__ == '__main__':
     # Use YunoHost's own permission settings implementation. This internal
     # function is version-dependent; the caller treats failure as non-fatal.
+    from yunohost.app import app_ssowatconf
     from yunohost.permission import _update_app_permission_setting, user_permission_info
 
-    register_default_logo(LOGO, user_permission_info, _update_app_permission_setting)
+    register_portal_logo(LOGO, user_permission_info, _update_app_permission_setting, app_ssowatconf)
