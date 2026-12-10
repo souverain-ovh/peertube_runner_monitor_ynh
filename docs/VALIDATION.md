@@ -285,7 +285,64 @@ ni une acceptation au catalogue YunoHost.
 - README généré officiellement.
 - Tests unitaires macOS : 24/24.
 - Ruff, formatage et archive source : conformes.
-- Package Checker YunoHost 12 et 13 : à effectuer.
-- Validation du collecteur sous Linux : à effectuer.
+- Package Checker YunoHost 12.1.41.2 stable AMD64 : 6/6.
+- Package Checker YunoHost 13.0.10 testing AMD64 : 6/6.
+- Validation du collecteur sous Linux : réussie sur les deux versions.
 
-Aucune publication de ce candidat avant validation.
+Commit fonctionnel testé :
+`aa210564d323a7f08011140a85df67dff500159f`.
+
+### Rapports Package Checker
+
+| Environnement | Résultat | Durée |
+|---|---|---|
+| Debian 12 / YunoHost 12 | 6/6 | 28 min 13 s |
+| Debian 13 / YunoHost 13 | 6/6 | 26 min 13 s |
+
+SHA256 des rapports :
+
+- Bookworm : `dd0935b4397840d8fdb9254abcb4621d23022e37f87b78d45287eb55c2c7f4bf`
+- Trixie : `ce84b08319bc1fdb971e8ce48ca1a2db1a15e87eefec3b2c785f402e0ac7b9cd`
+
+Le niveau global reste à 0 en raison de l'absence du paquet
+dans le catalogue officiel. Les six scénarios réussissent.
+
+Le linter ne signale plus les recommandations concernant
+change_url, le README généré et le confinement du collecteur.
+
+### Validation fonctionnelle complémentaire
+
+Tests réalisés dans des conteneurs Incus AMD64 sous YunoHost 12 et 13,
+avec un runner simulé et des événements inscrits dans le journal systemd.
+
+- Découverte automatique du runner : OK.
+- Migration de ynh7 vers ynh8 : OK.
+- Exécution du collecteur avec les nouvelles protections : OK.
+- Conservation des tâches, identifiants et durées : OK.
+- Absence de doublons : OK.
+- Conservation du PID et de l'identifiant d'exécution du runner : OK.
+- Changement de domaine et de chemin : OK.
+- Conservation byte pour byte des données lors du changement d'URL : OK.
+- Conservation des permissions : OK.
+- Refus du déplacement à la racine : OK.
+- Restauration automatique de la configuration Nginx : OK.
+- Protection des ressources contre les accès anonymes : OK.
+- Authentification SSO et accès aux données JSON : OK.
+- Déclenchement automatique du collecteur par systemd : OK.
+- Rétablissement du timer horaire sans surcharge temporaire : OK.
+
+Chaque environnement conserve deux tâches simulées,
+une vidéo distincte et une durée cumulée inchangée.
+
+Aucun transcodage réel ni connexion à une instance externe
+n'a été effectué pendant ces tests.
+
+### Limites et validations restantes
+
+Les surcharges systemd propres aux conteneurs LXC neutralisent
+certaines protections préexistantes, notamment NoNewPrivileges.
+La validation complète hors conteneur reste nécessaire.
+
+- Woodpecker CI du candidat : à valider.
+- Mise à jour et validation en production : à effectuer.
+- Intégration au catalogue officiel : à soumettre.

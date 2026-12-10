@@ -124,4 +124,4 @@ officiel de qualité n’est revendiqué. Voir [VALIDATION.md](VALIDATION.md).
 - README produit par le générateur officiel YunoHost.
 - Instructions autonomes dans [INSTALLATION.md](INSTALLATION.md).
 
-Validation réelle de ces changements en cours.
+Validations en laboratoire réussies sur YunoHost 12 et 13. Voir [VALIDATION.md](VALIDATION.md).
