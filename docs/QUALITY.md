@@ -21,7 +21,9 @@ exécute Ruff et les tests unitaires du paquet.
 ## Intégration continue
 
 Woodpecker utilise Python 3.11 et récupère les sources via HTTPS.
-La CI hébergée reste à valider après publication.
+La CI hébergée est opérationnelle depuis le 10 décembre 2026.
+
+[![Woodpecker CI](https://ci.codeberg.org/api/badges/18551/status.svg?branch=main)](https://ci.codeberg.org/repos/18551)
 
 ## Package Checker
 

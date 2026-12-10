@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ('install', 'upgrade', 'backup', 'restore', 'remove')
+SCRIPTS = ('install', 'upgrade', 'backup', 'restore', 'remove', 'change_url')
 
 
 class LifecycleTests(unittest.TestCase):

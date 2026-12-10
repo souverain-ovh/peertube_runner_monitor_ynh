@@ -1,6 +1,6 @@
 # Développement du paquet YunoHost
 
-Version 2.0.0~ynh6.
+Version 2.0.0~ynh8.
 
 Le code applicatif est maintenu séparément :
 https://codeberg.org/souverain/peertube-runner-monitor

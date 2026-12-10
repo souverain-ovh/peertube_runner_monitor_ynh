@@ -10,7 +10,7 @@ class PackageCheckTests(unittest.TestCase):
     def test_test_manifest(self):
         tests = tomllib.loads((ROOT / 'tests.toml').read_text())
         self.assertEqual(tests['test_format'], 1.0)
-        self.assertEqual(set(tests['default']['exclude']), {'install.root', 'change_url'})
+        self.assertEqual(set(tests['default']['exclude']), {'install.root'})
 
     def test_web_app_detectable(self):
         install = (ROOT / 'scripts/install').read_text()

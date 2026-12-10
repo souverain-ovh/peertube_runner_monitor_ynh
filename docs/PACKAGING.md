@@ -1,4 +1,4 @@
-# Paquet YunoHost — 2.0.0~ynh6
+# Paquet YunoHost — 2.0.0~ynh8
 
 Cible initiale : YunoHost 12.1.38 ou ultérieur sur Debian 12, helpers 2.1.
 Le paquet n’est pas référencé dans le catalogue officiel. Le dépôt contient uniquement le paquet YunoHost (manifest.toml, conf/, scripts/).
@@ -95,8 +95,8 @@ https://doc.yunohost.org/dev/packaging/scripts/helpers_v2.1/ .
 ## Package Checker
 
 `tests.toml` déclare les scénarios standards. L'installation à la racine du
-domaine est exclue car le paquet exige un sous-chemin ; `change_url` est exclu
-car ce script n'est pas implémenté. Le linter, l'installation sous-chemin,
+domaine est exclue car le paquet exige un sous-chemin.
+Depuis ynh8, le scénario `change_url` est activé. Le linter, l'installation sous-chemin,
 la sauvegarde/restauration et la mise à jour de la même version restent actifs.
 L'appel Nginx est explicite dans les scripts install, upgrade et restore pour
 permettre au Package Checker de reconnaître l'application web. Aucun résultat
@@ -113,3 +113,15 @@ installation/réinstallation sous-chemin, sauvegarde/restauration (dont système
 vierge) et mise à jour vers la même version sont tous OK. Le niveau global
 reste 0 avec des erreurs relatives à l’absence du catalogue ; aucun niveau
 officiel de qualité n’est revendiqué. Voir [VALIDATION.md](VALIDATION.md).
+
+## Améliorations introduites dans ynh8
+
+- Changement de domaine et de sous-chemin via le helper
+  `ynh_config_change_url_nginx`.
+- Aucun déplacement des données ni redémarrage du runner nécessaire.
+- Confinement systemd renforcé : SystemCallFilter, SystemCallArchitectures,
+  SystemCallErrorNumber et MemoryDenyWriteExecute.
+- README produit par le générateur officiel YunoHost.
+- Instructions autonomes dans [INSTALLATION.md](INSTALLATION.md).
+
+Validation réelle de ces changements en cours.

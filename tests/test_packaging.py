@@ -21,7 +21,15 @@ class PackagingTests(unittest.TestCase):
         self.assertFalse(main['auth_header'])
 
     def test_shell_syntax(self):
-        for name in ('_common.sh', 'install', 'upgrade', 'remove', 'backup', 'restore'):
+        for name in (
+            '_common.sh',
+            'install',
+            'upgrade',
+            'remove',
+            'backup',
+            'restore',
+            'change_url',
+        ):
             with self.subTest(name=name):
                 subprocess.run(['bash', '-n', str(ROOT / 'scripts' / name)], check=True)
 
@@ -42,6 +50,10 @@ class PackagingTests(unittest.TestCase):
             'NoNewPrivileges=yes',
             'ProtectSystem=strict',
             'LimitFSIZE=64M',
+            'SystemCallFilter=@system-service',
+            'SystemCallArchitectures=native',
+            'SystemCallErrorNumber=EPERM',
+            'MemoryDenyWriteExecute=yes',
         ):
             self.assertIn(setting, unit)
         self.assertNotIn('/opt/peertube-runner-monitor/', unit)

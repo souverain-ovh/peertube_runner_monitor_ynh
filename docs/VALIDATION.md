@@ -223,7 +223,7 @@ Le remplacement du manifeste intervient après le script de mise
     sudo yunohost app ssowatconf
 
 Aucun contournement spécifique ajouté au paquet.
-Signalement au projet YunoHost à préparer.
+Signalement publié : https://github.com/YunoHost/issues/issues/2937.
 
 ### Validation en conditions réelles
 
@@ -269,3 +269,23 @@ Les deux pipelines ont été exécutés sur ci-validation.
 
 Ces validations ne constituent pas une certification officielle
 ni une acceptation au catalogue YunoHost.
+
+## Package Checker final ynh7 — 10 décembre 2026
+
+- Commit : `5b214196365fc3060d3880606e426e84af3db525`.
+- YunoHost 12.1.41.2 stable AMD64 : 5/5.
+- Durée : 25 min 51 s.
+- Rapport SHA256 :
+  `427d1eff9e84b0e3031ecdb4337ac0f72b12b7a1079c194665ca71a1a5cab572`.
+
+## Candidat 2.0.0~ynh8
+
+- Implémentation de change_url.
+- Quatre protections systemd supplémentaires.
+- README généré officiellement.
+- Tests unitaires macOS : 24/24.
+- Ruff, formatage et archive source : conformes.
+- Package Checker YunoHost 12 et 13 : à effectuer.
+- Validation du collecteur sous Linux : à effectuer.
+
+Aucune publication de ce candidat avant validation.
