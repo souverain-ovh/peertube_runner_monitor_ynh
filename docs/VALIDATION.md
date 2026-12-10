@@ -211,7 +211,7 @@ avec le lecteur natif de manifestes de YunoHost 12.
 Tests unitaires : 20/20 sur macOS et Debian.
 Ruff, formatage et intégrité SHA256 : conformes.
 
-### Limitation observée sur YunoHost 13
+### Limitation observée sur YunoHost 12 et 13
 
 Après une mise à jour depuis ynh6, le portail peut conserver les
 anciennes descriptions courtes alors que les cinq langues sont
@@ -234,7 +234,21 @@ La découverte automatique, la collecte horaire et la récupération
 des six tâches historiques ont été vérifiées.
 Le défaut initial du logo SSO a été reproduit puis corrigé manuellement.
 
-La mise à jour du serveur de production vers ynh7 reste à effectuer.
+La mise à jour en production vers ynh7 a réussi le 10 décembre 2026
+sur YunoHost 12.1.43, après sauvegarde complète de l'application.
+
+- Runner et timer de collecte actifs.
+- Six tâches historiques conservées.
+- Une vidéo identifiée.
+- Quatre transcodages HLS et deux transcodages Web.
+- Durée cumulée inchangée : 646,394 secondes.
+- Logo SSO correctement enregistré.
+- Configuration Nginx valide.
+- Limitation d'actualisation des descriptions SSO également reproduite
+  sur YunoHost 12, puis résolue par `yunohost app ssowatconf`.
+- Cinq langues présentes après régénération du portail.
+
+Les pipelines Woodpecker des branches main et testing sont réussis.
 
 ### Intégration continue Woodpecker
 
