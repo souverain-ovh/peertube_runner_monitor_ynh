@@ -158,4 +158,23 @@ Aucune certification officielle ne peut être revendiquée.
 
 Distribution HTTPS validée sur Codeberg et GitHub : archives et fichiers SHA256 strictement identiques aux originaux.
 CI locale avec téléchargement HTTPS : 18/18 tests réussis, Ruff et formatage conformes.
+## Validation des dépôts publics — 10 décembre 2026
+
+YunoHost 12.1.41.2 stable, Debian 12 AMD64, conteneurs Incus isolés.
+
+- Installation de ynh5 depuis un clone du dépôt historique.
+- Sauvegarde native YunoHost et snapshot Incus.
+- Migration vers ynh6 depuis le nouveau dépôt GitHub.
+- Téléchargement de la source applicative depuis Codeberg.
+- Intégrité des quatre fichiers applicatifs contrôlés.
+- Permissions et ACL conformes.
+- Accès non authentifié : HTTP 302.
+- Authentification SSO et accès administrateur : HTTP 200.
+- Validation du JSON et des ressources CSS et JavaScript.
+- Installation neuve depuis le nouveau dépôt GitHub : réussie.
+- Configuration Nginx valide.
+
+Ces scénarios ne comportaient aucun runner actif.
+Aucun serveur de production modifié.
+
 La CI distante reste à valider.
