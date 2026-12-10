@@ -246,7 +246,12 @@ Premiers pipelines réussis sur les branches ci-validation :
 - Paquet YunoHost 2.0.0~ynh6.
 
 Les statuts des deux pipelines sont confirmés.
-Le candidat ynh7 reste à valider par la CI distante.
+Le candidat ynh7 a également réussi la CI distante :
+
+- Code source : pipeline 2, commit 250860f, 21 secondes.
+- Paquet ynh7 : pipeline 2, commit 96bed2f, 12 secondes.
+
+Les deux pipelines ont été exécutés sur ci-validation.
 
 Ces validations ne constituent pas une certification officielle
 ni une acceptation au catalogue YunoHost.
