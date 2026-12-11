@@ -466,3 +466,68 @@ Migration ynh8 vers ynh9 réussie sur les deux versions de YunoHost en Incus :
 - CI distante ynh9 à valider après publication ; CI ynh8 déjà validée.
 - Intégration au catalogue et appréciation des mainteneurs en attente.
   Aucun niveau officiel de qualité ni certification revendiqués.
+
+## Validation du paquet 2.0.0~ynh10 — 11 décembre 2026
+
+### Lisibilité et maintenabilité
+
+- Commentaires explicites pour chaque fonction de _common.sh.
+- Structure des scripts rapprochée du modèle example_ynh.
+- Imports adaptés aux contextes d'exécution de YunoHost.
+- Documentation des scripts Python de provisionnement et restauration.
+- Justification des rechargements systemd pour les unités instanciées.
+- Archive applicative 2.0.0 inchangée.
+
+Commit technique testé :
+`6f9e2a51aea26b20c2bd8bd7266061e5a51ebcdf`.
+
+### Tests automatisés
+
+- Tests unitaires macOS : 24/24.
+- Syntaxe Bash, Ruff, formatage et SHA256 : conformes.
+
+| Environnement AMD64 | Package Checker | Durée |
+|---|---|---|
+| Debian 12 / YunoHost 12.1.41.2 stable | 8/8 | 36 min 09 s |
+| Debian 13 / YunoHost 13.0.10 testing | 8/8 | 33 min 49 s |
+
+Installation, réinstallation, sauvegarde, restauration,
+mise à jour, migrations depuis ynh5, ynh8 et ynh9,
+changement d'URL : réussis.
+
+SHA256 des rapports :
+
+- Bookworm : `0c55f257b17b1d7a864a12c925bfc740368b3902841cf8cf22e59bfdf60d3642`
+- Trixie : `01a80ea512dbfb4a65b7811be59a689f2c3fe467f129120c8af348bf9bd3c43f`
+
+Le premier passage Trixie a été interrompu par un manque
+d'espace disque. Le second passage a réussi sans modification
+du paquet. Le rapport initial est conservé.
+
+Les avertissements du README et du catalogue subsistent.
+Le niveau global reste à 0 (Broken).
+
+### Migrations avec runners simulés
+
+Migration ynh9 vers ynh10 réussie sur les deux environnements :
+
+- PID et InvocationID inchangés.
+- Collecteur exécuté avec succès.
+- Timers actifs et activés.
+- Configuration des runners inchangée.
+- ACL et protection des données privées vérifiées.
+- Configuration Nginx valide.
+- Compteurs, tâches et origine conservés.
+- 14 événements avant et après sur chaque environnement.
+- Aucun événement perdu.
+
+### Limites
+
+- Package Checker exécuté sans runner détecté.
+- Tests complémentaires avec runners simulés uniquement.
+- Matrice ynh10 AMD64 uniquement.
+- Limites de confinement propres aux conteneurs LXC.
+- Restauration des snapshots et rollback volontaire non testés.
+- CI distante ynh10 non encore exécutée.
+- Aucun déploiement ynh10 en production.
+- Appréciation des mainteneurs et intégration au catalogue en attente.
