@@ -7,7 +7,23 @@ ynh_restore_everything
 # Restore our policy before executing any restored Python code.
 python3 -I -B "$(dirname -- "${BASH_SOURCE[0]}")/restore_permissions.py" "$install_dir" "$data_dir" "$app"
 # Restored sources are part of install_dir; no network or fresh source copy.
-prm_configure
+#=================================================
+# CONFIGURE THE MONITOR
+#=================================================
+ynh_script_progression "Configuring the monitor..."
+
+[[ "$path" =~ ^/[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]] || ynh_die "Use a non-root URL path with letters, digits, underscores or hyphens."
+
+prm_restrict_install_dir || exit 1
+python3 -B "$install_dir/provision_runners.py" "$install_dir" "$data_dir" "$app"
+
+# Instantiated services are activated through their timers.
+ynh_config_add --template="collector.service" --destination="/etc/systemd/system/$app@.service"
+ynh_config_add --template="collector.timer" --destination="/etc/systemd/system/$app@.timer"
+systemctl daemon-reload
+
+#=================================================
+# CONFIGURE NGINX
+#=================================================
 ynh_config_add_nginx
-prm_register_logo
 prm_start_timers

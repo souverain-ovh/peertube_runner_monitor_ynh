@@ -7,3 +7,4 @@ test_format = 1.0
 exclude = ["install.root"]
 
 test_upgrade_from.6647309c83fe9d312db6be1bb344658fa96091c1.name = "2.0.0~ynh5"
+test_upgrade_from.ce490b5cb7447bf738c84df80f54f96601baa819.name = "2.0.0~ynh8"

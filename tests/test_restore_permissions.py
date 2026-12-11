@@ -83,4 +83,6 @@ class RestorePermissionTests(unittest.TestCase):
         self.assertLess(
             script.index('ynh_restore_everything'), script.index('restore_permissions.py')
         )
-        self.assertLess(script.index('restore_permissions.py'), script.index('prm_configure'))
+        self.assertLess(
+            script.index('restore_permissions.py'), script.index('prm_restrict_install_dir')
+        )

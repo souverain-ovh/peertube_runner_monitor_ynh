@@ -27,7 +27,12 @@ class PackageCheckTests(unittest.TestCase):
         common = (ROOT / 'scripts/_common.sh').read_text()
         self.assertIn('chmod 0750 "$install_dir"', common)
         self.assertIn('setfacl -m u:www-data:--x "$install_dir"', common)
-        self.assertIn('    prm_restrict_install_dir || return 1\n    python3 -B', common)
+        for name in ('install', 'upgrade', 'restore'):
+            script = (ROOT / 'scripts' / name).read_text()
+            self.assertLess(
+                script.index('prm_restrict_install_dir || exit 1'),
+                script.index('python3 -B'),
+            )
         self.assertIn('"$source_dir/NOTICE.md"', common)
 
     def test_nginx_security_headers(self):

@@ -1,4 +1,4 @@
-# Paquet YunoHost — 2.0.0~ynh8
+# Paquet YunoHost — 2.0.0~ynh9
 
 Cible initiale : YunoHost 12.1.38 ou ultérieur sur Debian 12, helpers 2.1.
 Le paquet n’est pas référencé dans le catalogue officiel. Le dépôt contient uniquement le paquet YunoHost (manifest.toml, conf/, scripts/).
@@ -64,15 +64,10 @@ sans purge. Le rollback natif après échec volontaire de ynh5 a réussi dans
 Incus avec un runner simulé et un historique importé. Les journaux étaient
 encore disponibles ; la préservation des données indépendamment du journal
 n’a pas été démontrée par ce scénario.
-Le logo Souverain (web/favicon.png) est enregistré pendant install, upgrade et
-restore. Le hash d'un logo personnalisé différent est conservé. Le paquet
-utilise `yunohost tools shell` et la fonction interne de gestion des permissions
-`_update_app_permission_setting` (dépendante de la version de YunoHost), sans
-modifier directement les fichiers de configuration. Un échec du logo est
-non bloquant et signalé dans le journal ; le logo peut alors être enregistré
-avec `yunohost user permission update peertube_runner_monitor.main --logo
-/var/www/peertube_runner_monitor/web/favicon.png` hors du cycle de vie.
-Installation neuve avec logo et mise à jour validées sur YunoHost 12.1.43.
+Le logo est destiné au catalogue officiel YunoHost, dans son répertoire
+logos/. Le paquet ne modifie plus les permissions du portail via une API interne.
+Le favicon de l'application reste inclus. Hors catalogue, le logo de la tuile
+peut être personnalisé depuis l'administration YunoHost.
 
 ## Périmètre des validations et contrôles complémentaires
 
@@ -125,3 +120,22 @@ officiel de qualité n’est revendiqué. Voir [VALIDATION.md](VALIDATION.md).
 - Instructions autonomes dans [INSTALLATION.md](INSTALLATION.md).
 
 Validations en laboratoire réussies sur YunoHost 12 et 13. Voir [VALIDATION.md](VALIDATION.md).
+
+
+## Refactorisation ynh9
+
+- Utilisation des helpers publics YunoHost pour la journalisation,
+  la configuration et le démarrage initial des collecteurs.
+- Suppression de l'intégration privée du logo.
+- Configuration explicite des services dans les scripts de cycle de vie.
+- Conservation du déploiement sélectif et des ACL spécifiques.
+- Gestion explicite des erreurs d'activation des timers.
+
+Les commandes systemd spécifiques restent nécessaires pour les unités
+instanciées activées par timer. Le helper ynh_config_add_systemd active
+directement une unité service et ne correspond pas à cette architecture.
+
+La restauration des permissions reste spécifique afin de préserver
+la séparation entre code, données privées et instantanés publiés.
+
+Validation en conditions réelles de ynh9 : à effectuer.
