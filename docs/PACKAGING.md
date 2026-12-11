@@ -138,4 +138,12 @@ directement une unité service et ne correspond pas à cette architecture.
 La restauration des permissions reste spécifique afin de préserver
 la séparation entre code, données privées et instantanés publiés.
 
-Validation en conditions réelles de ynh9 : à effectuer.
+Validation de ynh9 le 11 décembre 2026 : 24 tests unitaires,
+7/7 scénarios Package Checker sur chacune des versions YunoHost 12 et 13,
+deux migrations avec runner simulé et une migration avec runner réel réussies.
+Les 70 événements historiques du serveur de production sont conservés.
+Voir [VALIDATION.md](VALIDATION.md) pour le périmètre et les limites.
+
+Le README produit par le générateur officiel reste temporairement adapté
+pour utiliser les liens réels du projet hors catalogue. Le linter signale
+cette adaptation ; aucun lien vers une fiche inexistante n'est ajouté.

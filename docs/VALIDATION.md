@@ -1,10 +1,10 @@
 # Historique des validations du paquet YunoHost
 
-État au 8 décembre 2026. Ce bilan distingue les essais effectués et les limites
+État au 11 décembre 2026. Ce bilan distingue les essais effectués et les limites
 restantes ; il ne constitue ni une certification ni une acceptation au catalogue.
 Les données et adresses privées des machines de test ne sont pas publiées.
 
-## Essais réalisés
+## Essais réalisés au 8 décembre 2026 (historique)
 
 | Contrôle | Résultat et périmètre |
 | --- | --- |
@@ -22,7 +22,7 @@ Les données et adresses privées des machines de test ne sont pas publiées.
 | État du runner | Actif, unité chargée en échec, unité absente, réapparition : validés avec des unités simulées. ynh4 publie un état absent sans échec, puis reprend la collecte. |
 | Coexistence | Aucun service en échec après nettoyage de la simulation ; interface VPN toujours présente. Le moniteur autonome 1.1.0 reste en production. |
 
-## Limites et travaux complémentaires
+## Limites au 8 décembre 2026 (historique)
 
 - Migration en production et coexistence prolongée des deux installations :
   non réalisées. La fusion d’historiques divergents n’est pas prise en charge.
@@ -390,3 +390,79 @@ Historique réel conservé :
 
 La validation du collecteur hors conteneur est réussie.
 Le paquet n'a pas encore été accepté dans le catalogue officiel.
+
+## Validation du paquet 2.0.0~ynh9 — 11 décembre 2026
+
+### Refactorisation
+
+- Helpers publics YunoHost 2.1 et configuration explicite des cycles de vie.
+- Réduction de `_common.sh` de 92 à 70 lignes.
+- Suppression du mécanisme privé d'enregistrement du logo du portail.
+- Conservation des ACL, de la séparation des données et des unités instanciées.
+- Tests supplémentaires de gestion des timers.
+- Archive applicative 2.0.0 inchangée.
+
+Commit technique testé : `5a282c61816134a7874fbc6978ab98ceb906e213`.
+Commit déployé en production : `b45a24b` (badge README uniquement
+depuis le commit technique testé).
+
+### Tests automatisés
+
+- Tests unitaires macOS : 24/24.
+- Syntaxe Bash, Ruff, formatage, SHA256 de la source : conformes.
+
+| Environnement AMD64 | Package Checker | Durée |
+|---|---|---|
+| Debian 12 / YunoHost 12.1.41.2 stable | 7/7 | 34 min 23 s |
+| Debian 13 / YunoHost 13.0.10 testing | 7/7 | 29 min 22 s |
+
+Sur les deux environnements : linter, installation/réinstallation sous-chemin,
+sauvegarde/restauration, mise à jour même version, migrations depuis ynh5
+et ynh8, changement d'URL : OK.
+
+SHA256 des rapports conservés localement :
+
+- Bookworm : `578218961b288fa516919c3aa202f81667d76aed61222c78c5a4ba9ac74825ee`
+- Trixie : `dd6e752200a9b9cbdca62f775bc8152b0e68755c6671b0888a8774b6ccc87a73`
+
+Les campagnes Package Checker ne comportaient aucun runner détecté.
+Le résumé affiche deux avertissements, une amélioration possible et un
+niveau global 0 (Broken). Les signalements du catalogue et du README
+subsistent. Le README reste adapté hors catalogue pour conserver des liens
+fonctionnels ; le générateur officiel a été exécuté et son résultat comparé.
+
+### Migrations avec runners simulés
+
+Migration ynh8 vers ynh9 réussie sur les deux versions de YunoHost en Incus :
+
+- Collecte initiale réussie ; timers actifs et activés.
+- PID et InvocationID du runner inchangés.
+- Totaux, tâches, événements historiques et origine conservés.
+- Lecture de l'instantané web par www-data autorisée ; état privé et
+  configuration du runner non lisibles par www-data.
+- ACL et configuration Nginx conformes.
+
+### Production — Debian 12 AMD64 / YunoHost 12.1.43 stable
+
+- Sauvegarde complète native avant migration : état et instantané privés
+  vérifiés par SHA256 par rapport aux fichiers présents sur le serveur.
+- Migration ynh8 vers ynh9 sans mise à jour forcée : OK.
+- Runner réel maintenu actif, PID et InvocationID inchangés.
+- Collecteur exécuté avec succès (code 0), timer actif et activé.
+- Historique : 70 événements avant et après, aucun ancien événement perdu.
+- Permissions ACL, isolation des données privées et Nginx : OK.
+- Interface du moniteur confirmée accessible dans le navigateur.
+
+### Limites et travaux restants pour ynh9
+
+- Installation à la racine exclue par conception ; change_url est testé.
+- Matrice ynh9 AMD64 uniquement ; les tests ARM64 des versions précédentes
+  ne constituent pas une validation ARM64 de ynh9.
+- Les surcharges systemd de LXC limitent les tests de confinement.
+- Restauration de la nouvelle sauvegarde de production et rollback après
+  échec volontaire de ynh9 non testés.
+- Cohérence d'une sauvegarde pendant une collecte et préservation de
+  l'historique lors d'un rollback sans journal ancien non démontrées.
+- CI distante ynh9 à valider après publication ; CI ynh8 déjà validée.
+- Intégration au catalogue et appréciation des mainteneurs en attente.
+  Aucun niveau officiel de qualité ni certification revendiqués.
