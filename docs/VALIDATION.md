@@ -528,6 +528,38 @@ Migration ynh9 vers ynh10 réussie sur les deux environnements :
 - Matrice ynh10 AMD64 uniquement.
 - Limites de confinement propres aux conteneurs LXC.
 - Restauration des snapshots et rollback volontaire non testés.
-- CI distante ynh10 non encore exécutée.
-- Aucun déploiement ynh10 en production.
+- CI distante ynh10 validée (pipelines 16, 17 et 18).
+- Déploiement ynh10 en production réussi.
 - Appréciation des mainteneurs et intégration au catalogue en attente.
+
+### Intégration continue Woodpecker
+
+Commit : `36dffe2f0f2f29f9c10dabf851ef8174bbfd64f6`.
+
+| Pipeline | Branche | Résultat |
+|---|---|---|
+| 16 | refactor/ynh10-readability | OK |
+| 17 | main | OK |
+| 18 | testing | OK |
+
+Branches main et testing synchronisées sur Codeberg et GitHub.
+
+### Validation en production — 11 décembre 2026
+
+Debian 12 AMD64 / YunoHost 12.1.43 stable.
+
+- Sauvegarde native complète et intégrité des données vérifiées.
+- Migration de ynh9 vers ynh10 réussie.
+- Runner réel maintenu actif sans redémarrage.
+- PID et InvocationID inchangés.
+- Collecteur exécuté avec succès.
+- Timer actif et activé.
+- Permissions, ACL et isolation des données privées vérifiées.
+- Configuration Nginx valide.
+- 70 événements historiques conservés sur 70.
+- 12 tâches conservées sur 12.
+- Compteurs, durées et origine inchangés.
+- Affichage du tableau de bord confirmé dans le navigateur.
+
+La restauration effective de la sauvegarde et le rollback
+volontaire de ynh10 restent non testés.
