@@ -1,13 +1,27 @@
 #!/bin/bash
-source "$(dirname -- "${BASH_SOURCE[0]}")/_common.sh" || exit 1
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source ./_common.sh || exit 1
 source /usr/share/yunohost/helpers
+
 prm_assert_paths || exit 1
+
+#=================================================
+# UPDATE THE MONITOR
+#=================================================
+
 ynh_script_progression "Updating monitor only..."
+
 prm_stop_timers
 prm_copy_sources
+
 #=================================================
 # CONFIGURE THE MONITOR
 #=================================================
+
 ynh_script_progression "Configuring the monitor..."
 
 [[ "$path" =~ ^/[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]] || ynh_die "Use a non-root URL path with letters, digits, underscores or hyphens."
@@ -15,13 +29,26 @@ ynh_script_progression "Configuring the monitor..."
 prm_restrict_install_dir || exit 1
 python3 -B "$install_dir/provision_runners.py" "$install_dir" "$data_dir" "$app"
 
-# Instantiated services are activated through their timers.
+#=================================================
+# CONFIGURE SYSTEMD UNITS
+#=================================================
+
+# Instantiated collectors are activated through their timers.
 ynh_config_add --template="collector.service" --destination="/etc/systemd/system/$app@.service"
 ynh_config_add --template="collector.timer" --destination="/etc/systemd/system/$app@.timer"
+
+# YunoHost systemd helpers do not manage timer templates.
+# Reload systemd before starting instantiated collectors.
 systemctl daemon-reload
 
 #=================================================
 # CONFIGURE NGINX
 #=================================================
+
 ynh_config_add_nginx
+
+#=================================================
+# START MONITOR TIMERS
+#=================================================
+
 prm_start_timers

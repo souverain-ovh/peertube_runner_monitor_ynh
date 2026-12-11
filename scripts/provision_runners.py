@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Root-only lifecycle provisioning; no raw journal or runner credentials."""
+"""Configure the monitor for each discovered PeerTube runner.
+
+Called during installation, upgrade and restoration.
+Creates per-runner configuration and storage directories.
+Never modifies the PeerTube runner services themselves.
+"""
 
 import grp
 import os
@@ -16,6 +21,7 @@ ID = re.compile(r'peertube_remote_runner(?:__[0-9]{1,10})?')
 
 
 def directory(path, uid, gid, mode):
+    """Create a real directory with explicit ownership and permissions."""
     path.mkdir(exist_ok=True)
     if not stat.S_ISDIR(path.lstat().st_mode):
         raise ValueError(f'Not a real directory: {path.name}')
@@ -24,6 +30,7 @@ def directory(path, uid, gid, mode):
 
 
 def provision(install, data, app):
+    """Configure discovered runners while retaining existing histories."""
     if (
         app != 'peertube_runner_monitor'
         or install != Path('/var/www') / app
@@ -33,6 +40,7 @@ def provision(install, data, app):
     uid = pwd.getpwnam(app).pw_uid
     gid = grp.getgrnam(app).gr_gid
     web_gid = grp.getgrnam('www-data').gr_gid
+    # Discover runner services without changing their configuration.
     configs = discover()
     index = manifest(configs)
     config_dir = install / 'config'
@@ -43,10 +51,12 @@ def provision(install, data, app):
     directory(data, 0, gid, 0o750)
     directory(public, 0, 0, 0o755)
     desired = {c['unit'].removesuffix('.service'): c for c in configs}
+    # Reject origin changes before updating any runner configuration.
     for key, config in desired.items():
         old = config_dir / f'{key}.json'
         if old.exists() and load_json(old) != config:
             raise ValueError('Runner origin changed; archive old history before reconfiguration')
+    # Configure private storage and web snapshots separately.
     for key, config in desired.items():
         private = data / key
         published = public / key
@@ -83,6 +93,7 @@ def provision(install, data, app):
             old_public = public / target.stem
             if old_public.exists():
                 directory(old_public, 0, 0, 0o700)
+    # Publish the index used by the dashboard and collection timers.
     atomic_json(install / 'web' / 'runners.json', index, mode=0o644)
 
 

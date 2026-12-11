@@ -1,4 +1,4 @@
-# Paquet YunoHost — 2.0.0~ynh9
+# Paquet YunoHost — 2.0.0~ynh10
 
 Cible initiale : YunoHost 12.1.38 ou ultérieur sur Debian 12, helpers 2.1.
 Le paquet n’est pas référencé dans le catalogue officiel. Le dépôt contient uniquement le paquet YunoHost (manifest.toml, conf/, scripts/).

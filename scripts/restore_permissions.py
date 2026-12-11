@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Reapply the package's ownership policy after YunoHost restores files."""
+"""Restore the monitor's specific ownership and permissions.
+
+YunoHost applies generic permissions when restoring application files.
+This script restores the separation between trusted code, private
+histories and web snapshots before restored application code is executed.
+"""
 
 import grp
 import os
@@ -60,25 +65,33 @@ def normalize(install, data, uid, gid, web_gid, *, root_uid=0, root_gid=0):
         fix(path, root_uid, root_gid, 0o755, directory=True)
     for path in (config, data):
         fix(path, root_uid, gid, 0o750, directory=True)
+    # Restore trusted application code and license files.
     for name in SOURCES:
         if name.endswith('.py'):
             fix(install / name, root_uid, gid, 0o640)
         else:
             fix(install / name, root_uid, root_gid, 0o644)
     fix(install / 'NOTICE.md', root_uid, root_gid, 0o644, optional=True)
+    # Restore readable static web assets.
     for name in WEB:
         fix(web / name, root_uid, root_gid, 0o644)
     for name in FONTS:
         for suffix in ('.ttf', '-OFL.txt'):
             fix(web / 'fonts' / (name + suffix), root_uid, root_gid, 0o644)
+
+    # Protect private runner configuration files.
     for path in config.iterdir():
         if path.suffix == '.json' and RUNNER.fullmatch(path.stem):
             fix(path, root_uid, gid, 0o640)
+
+    # Restore private histories, including retired runners.
     for path in data.iterdir():
         if RUNNER.fullmatch(path.name):
             fix(path, uid, gid, 0o700, directory=True)
             for name in ('state.json', 'monitor.json', 'collector.lock'):
                 fix(path / name, uid, gid, 0o600, optional=True)
+
+    # Restore published snapshots without exposing retired runners.
     for path in public.iterdir():
         if RUNNER.fullmatch(path.name):
             # Keep all snapshots inaccessible until discovery reopens active runners.

@@ -1,7 +1,17 @@
 #!/bin/bash
-source "$(dirname -- "${BASH_SOURCE[0]}")/_common.sh" || exit 1
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source ./_common.sh || exit 1
 source /usr/share/yunohost/helpers
+
 prm_assert_paths || exit 1
+
+#=================================================
+# VALIDATE THE NEW URL
+#=================================================
 
 [[ "$new_path" =~ ^/[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$ ]] || {
     echo "Use a non-root URL path with letters, digits, underscores or hyphens." >&2
@@ -9,4 +19,5 @@ prm_assert_paths || exit 1
 }
 
 ynh_script_progression "Updating monitor URL..."
+
 ynh_config_change_url_nginx

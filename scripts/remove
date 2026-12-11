@@ -1,11 +1,31 @@
 #!/bin/bash
-source "$(dirname -- "${BASH_SOURCE[0]}")/_common.sh" || exit 1
+
+#=================================================
+# IMPORT GENERIC HELPERS
+#=================================================
+
+source ./_common.sh || exit 1
 source /usr/share/yunohost/helpers
+
 prm_assert_paths || exit 1
+
+#=================================================
+# REMOVE MONITOR SERVICES
+#=================================================
+
 ynh_script_progression "Removing monitor services..."
+
 prm_stop_timers
 ynh_safe_rm "/etc/systemd/system/$app@.service"
 ynh_safe_rm "/etc/systemd/system/$app@.timer"
+
+# YunoHost systemd helpers do not manage timer templates.
+# Reload systemd after removing the unit templates.
 systemctl daemon-reload
+
+#=================================================
+# REMOVE NGINX CONFIGURATION
+#=================================================
+
 ynh_config_remove_nginx
 # YunoHost owns the removal of install_dir and optional purge of data_dir.

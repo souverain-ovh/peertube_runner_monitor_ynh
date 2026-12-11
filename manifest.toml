@@ -7,7 +7,7 @@ description.es = "Supervisar los runners remotos locales de PeerTube"
 description.it = "Monitorare i runner remoti locali di PeerTube"
 description.de = "Lokale Remote Runner von PeerTube überwachen"
 
-version = "2.0.0~ynh9"
+version = "2.0.0~ynh10"
 maintainers = ["souverain"]
 
 [upstream]
