@@ -20,7 +20,7 @@ installed on the same server.
 
 [![Woodpecker CI](https://ci.codeberg.org/api/badges/18551/status.svg?branch=main)](https://ci.codeberg.org/repos/18551)
 
-[![Version: 2.0.0~ynh8](https://img.shields.io/badge/Version-2.0.0~ynh8-rgb(18,138,11)?style=for-the-badge)](https://ci.codeberg.org/repos/18551)
+[![Version: 2.0.0~ynh9](https://img.shields.io/badge/Version-2.0.0~ynh9-rgb(18,138,11)?style=for-the-badge)](https://ci.codeberg.org/repos/18551)
 
 <div align="center">
 <a href="https://github.com/souverain-ovh/peertube_runner_monitor_ynh/issues"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_report_an_issue.svg"/></a>
